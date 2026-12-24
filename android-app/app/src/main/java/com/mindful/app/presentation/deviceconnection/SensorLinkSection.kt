@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -30,6 +32,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mindful.app.R
+import com.mindful.app.domain.model.AutoProtocolState
+import com.mindful.app.domain.model.AutoProtocolStep
 import com.mindful.app.domain.model.BackgroundProtection
 import com.mindful.app.domain.model.DataQualityFlag
 import com.mindful.app.domain.model.DeviceCommand
@@ -61,6 +65,8 @@ data class SensorLinkActions(
     val onDeleteRecording: (String) -> Unit,
     val onSetParticipant: (String, String?) -> Unit = { _, _ -> },
     val onUploadRecording: (String) -> Unit = {},
+    val onStartAutoProtocol: (String) -> Unit = {},
+    val onCancelAutoProtocol: () -> Unit = {},
     val onOpenLive: () -> Unit = {}
 )
 
@@ -259,7 +265,8 @@ private fun RecordingBlock(link: SensorLinkUiModel, actions: SensorLinkActions) 
             OutlinedButton(onClick = actions.onStartRecording) { Text(stringResource(R.string.recording_start)) }
         }
     }
-    if (running) PhaseControls(rec, actions.onMarkPhase)
+    AutoProtocolBlock(link.autoProtocol, actions)
+    if (running) PhaseControls(rec, actions.onMarkPhase, enabled = !link.autoProtocol.running)
     if (rec.recordingId != null) {
         val lines = buildList {
             add(stringResource(R.string.recording_counts, i.ecgSamples, i.gsrSamples, i.segments, i.linkLosses))
@@ -300,7 +307,7 @@ private fun RecordingBlock(link: SensorLinkUiModel, actions: SensorLinkActions) 
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun PhaseControls(rec: RecordingSummary, onMark: (ProtocolPhase?, String) -> Unit) {
+private fun PhaseControls(rec: RecordingSummary, onMark: (ProtocolPhase?, String) -> Unit, enabled: Boolean = true) {
     var task by remember { mutableStateOf("") }
     val marker = rec.currentPhase
     val current = marker?.phase
@@ -312,19 +319,20 @@ private fun PhaseControls(rec: RecordingSummary, onMark: (ProtocolPhase?, String
         }
     )
     if (!rec.phaseMarkingAvailable) SmallNote(stringResource(R.string.phase_waiting_for_ecg))
+    if (!enabled) SmallNote(stringResource(R.string.auto_manual_disabled))
     OutlinedTextField(
         value = task,
         onValueChange = { if (it.length <= PHASE_TASK_LABEL_MAX) task = it },
         label = { Text(stringResource(R.string.phase_task_label)) },
         singleLine = true,
-        enabled = rec.phaseMarkingAvailable,
+        enabled = enabled && rec.phaseMarkingAvailable,
         modifier = Modifier.fillMaxWidth()
     )
     FlowRow(horizontalArrangement = Arrangement.spacedBy(MindpulseSpacing.sm)) {
         ProtocolPhase.entries.forEach { phase ->
-            OutlinedButton(onClick = { onMark(phase, task) }, enabled = rec.phaseMarkingAvailable) { Text(phaseLabel(phase)) }
+            OutlinedButton(onClick = { onMark(phase, task) }, enabled = enabled && rec.phaseMarkingAvailable) { Text(phaseLabel(phase)) }
         }
-        OutlinedButton(onClick = { onMark(null, "") }, enabled = rec.phaseMarkingAvailable && current != null) {
+        OutlinedButton(onClick = { onMark(null, "") }, enabled = enabled && rec.phaseMarkingAvailable && current != null) {
             Text(stringResource(R.string.phase_end))
         }
     }
@@ -336,6 +344,84 @@ private fun phaseLabel(phase: ProtocolPhase): String = stringResource(
         ProtocolPhase.BASELINE -> R.string.phase_baseline
         ProtocolPhase.STRESS_TASK -> R.string.phase_stress_task
         ProtocolPhase.RECOVERY -> R.string.phase_recovery
+    }
+)
+
+/**
+ * The automatic session: one tap marks Baseline, Stress task and Recovery for 2 min 10 s each,
+ * then stops and saves. Shows the phase, the time left and what comes next.
+ */
+@Composable
+private fun AutoProtocolBlock(auto: AutoProtocolState, actions: SensorLinkActions) {
+    var task by rememberSaveable { mutableStateOf("") }
+    Spacer(Modifier.height(MindpulseSpacing.sm))
+    Text(stringResource(R.string.auto_title), style = MaterialTheme.typography.titleSmall)
+    if (auto.running) {
+        val step = auto.step
+        val index = when (step) {
+            AutoProtocolStep.BASELINE -> 0
+            AutoProtocolStep.STRESS_TASK -> 1
+            AutoProtocolStep.RECOVERY -> 2
+            else -> 3
+        }
+        if (step == AutoProtocolStep.SAVING) {
+            SmallNote(stringResource(R.string.auto_saving))
+        } else {
+            val name = autoStepLabel(step)
+            if (auto.waitingForEcg) {
+                SmallNote(stringResource(R.string.auto_waiting, name), MaterialTheme.colorScheme.error)
+            } else {
+                Text(
+                    stringResource(R.string.auto_countdown, name, auto.remainingSeconds / 60, auto.remainingSeconds % 60),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+            SmallNote(stringResource(when (step) {
+                AutoProtocolStep.BASELINE -> R.string.auto_next_after_baseline
+                AutoProtocolStep.STRESS_TASK -> R.string.auto_next_after_stress
+                else -> R.string.auto_next_after_recovery
+            }))
+        }
+        val total = 3f * auto.phaseSeconds.coerceAtLeast(1)
+        val done = (index * auto.phaseSeconds + (auto.phaseSeconds - auto.remainingSeconds).coerceAtLeast(0)).coerceAtMost(total.toInt())
+        LinearProgressIndicator(progress = { done / total }, modifier = Modifier.fillMaxWidth())
+        OutlinedButton(onClick = actions.onCancelAutoProtocol) { Text(stringResource(R.string.auto_cancel)) }
+    } else {
+        SmallNote(stringResource(R.string.auto_intro))
+        OutlinedTextField(
+            value = task,
+            onValueChange = { if (it.length <= PHASE_TASK_LABEL_MAX) task = it },
+            label = { Text(stringResource(R.string.auto_task_label)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Button(onClick = { actions.onStartAutoProtocol(task) }, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.auto_start))
+        }
+        when (auto.step) {
+            AutoProtocolStep.DONE -> auto.outcome?.let { o ->
+                SmallNote(stringResource(R.string.auto_done, o.recordingId), MaterialTheme.colorScheme.primary)
+                SmallNote(
+                    if (o.csvError == null) stringResource(R.string.recording_csv_saved, o.ecgRows, o.gsrRows, o.csvFiles.joinToString())
+                    else stringResource(R.string.recording_csv_failed, o.csvError),
+                    if (o.csvError == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error
+                )
+                CloudNote(o.cloud)
+            }
+            AutoProtocolStep.STOPPED -> auto.stopReason?.let { SmallNote(it, MaterialTheme.colorScheme.error) }
+            else -> Unit
+        }
+    }
+    Spacer(Modifier.height(MindpulseSpacing.sm))
+}
+
+@Composable
+private fun autoStepLabel(step: AutoProtocolStep?): String = stringResource(
+    when (step) {
+        AutoProtocolStep.STRESS_TASK -> R.string.phase_stress_task
+        AutoProtocolStep.RECOVERY -> R.string.phase_recovery
+        else -> R.string.phase_baseline
     }
 )
 

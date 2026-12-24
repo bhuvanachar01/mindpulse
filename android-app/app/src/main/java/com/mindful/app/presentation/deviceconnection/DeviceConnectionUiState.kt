@@ -46,7 +46,9 @@ data class SensorLinkUiModel(
     /** The last device command that could not be written, until the next attempt. */
     val failedCommand: DeviceCommand? = null,
     /** The study profile's participant, given to each new recording; null when none is set. */
-    val currentParticipantId: String? = null
+    val currentParticipantId: String? = null,
+    /** The automatic 6.5-minute session (2 min 10 s per phase), if one is running or has just finished. */
+    val autoProtocol: com.mindful.app.domain.model.AutoProtocolState = com.mindful.app.domain.model.AutoProtocolState()
 )
 
 /** Outcome of cutting the last recording into ECG sessions. */

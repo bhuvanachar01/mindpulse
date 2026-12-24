@@ -365,4 +365,17 @@
     <string name="cloud_uploaded">Uploaded to Firebase: %1$d documents confirmed.</string>
     <string name="cloud_queued">Queued for Firebase: %1$d documents are kept on the phone and upload when it is online.</string>
     <string name="cloud_failed">Not uploaded: %1$s Tap Upload to cloud under the recording to try again.</string>
+    <string name="auto_title">Automatic session (3 × 2:10 min)</string>
+    <string name="auto_intro">One tap: the app marks Baseline, Stress task and Recovery for 2 min 10 s each (6.5 min in total), then does Stop and save (CSV files and cloud upload). Connect and tap Start ECG + GSR first: each timer starts when ECG is arriving. Keep Mindpulse open on screen: the screen stays on while recording, so the phone does not cut Bluetooth.</string>
+    <string name="auto_task_label">Stress task name (for example Stroop)</string>
+    <string name="auto_start">Start automatic session</string>
+    <string name="auto_cancel">Cancel automatic session</string>
+    <string name="auto_countdown">%1$s · %2$d:%3$02d left</string>
+    <string name="auto_waiting">%1$s: waiting for ECG. Tap Start ECG + GSR; the timer starts when ECG arrives.</string>
+    <string name="auto_next_after_baseline">Next: Stress task (2:10), then Recovery (2:10), then Stop and save.</string>
+    <string name="auto_next_after_stress">Next: Recovery (2:10), then Stop and save.</string>
+    <string name="auto_next_after_recovery">Next: Stop and save.</string>
+    <string name="auto_saving">Saving: Stop and save, CSV files and cloud upload…</string>
+    <string name="auto_done">Automatic session finished and saved as %1$s.</string>
+    <string name="auto_manual_disabled">Phases are being marked by the automatic session.</string>
 </resources>

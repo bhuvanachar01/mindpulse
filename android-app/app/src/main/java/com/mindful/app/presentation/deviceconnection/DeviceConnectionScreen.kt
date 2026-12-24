@@ -32,6 +32,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -72,6 +75,10 @@ fun DeviceConnectionScreen(
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { viewModel.onStartRecording() }
+    var pendingAutoTask by remember { mutableStateOf<String?>(null) }
+    val autoNotificationLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { pendingAutoTask?.let(viewModel::onStartAutoProtocol); pendingAutoTask = null }
 
     val actions = SensorLinkActions(
         onSelectSource = viewModel::onSelectSource,
@@ -101,6 +108,18 @@ fun DeviceConnectionScreen(
         onMarkPhase = viewModel::onMarkPhase,
         onExportRecording = viewModel::onExportRecording,
         onUploadRecording = viewModel::onUploadRecording,
+        onStartAutoProtocol = { task ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED
+            ) {
+                pendingAutoTask = task
+                autoNotificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                viewModel.onStartAutoProtocol(task)
+            }
+        },
+        onCancelAutoProtocol = viewModel::onCancelAutoProtocol,
         onDeleteRecording = viewModel::onDeleteRecording,
         onSetParticipant = viewModel::onSetParticipant,
         onOpenLive = onOpenLive

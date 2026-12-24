@@ -41,7 +41,8 @@ class DeviceConnectionViewModel @Inject constructor(
     private val archive: RecordingArchiveRepository,
     private val background: RecordingBackgroundStatus,
     private val study: com.mindful.app.domain.repository.StudyProfileRepository,
-    private val publisher: com.mindful.app.domain.repository.SavedRecordingPublisher
+    private val publisher: com.mindful.app.domain.repository.SavedRecordingPublisher,
+    private val autoProtocol: com.mindful.app.domain.repository.AutoProtocolRepository
 ) : ViewModel() {
 
     private val flags = MutableStateFlow(LiveFlags())
@@ -72,8 +73,8 @@ class DeviceConnectionViewModel @Inject constructor(
         combine(deviceLink.deviceInfo, deviceLink.deviceStatus, deviceLink.streamStats, ::Triple),
         flags,
         combine(recording.summary, assembly, archive.recordings, archiveNotice, background.protection, ::RecordingPart),
-        combine(failedCommand, study.profile, ::Pair)
-    ) { (source, state, devices), (info, status, stats), live, (rec, assembled, saved, notice, protection), (failed, profile) ->
+        combine(failedCommand, study.profile, autoProtocol.state, ::Triple)
+    ) { (source, state, devices), (info, status, stats), live, (rec, assembled, saved, notice, protection), (failed, profile, auto) ->
         SensorLinkUiModel(
             source = source,
             linkState = state,
@@ -88,7 +89,8 @@ class DeviceConnectionViewModel @Inject constructor(
             archiveNotice = notice,
             backgroundProtection = protection,
             failedCommand = failed,
-            currentParticipantId = profile.participantId
+            currentParticipantId = profile.participantId,
+            autoProtocol = auto
         )
     }.throttleLatest(UI_REFRESH_MILLIS)
 
@@ -127,6 +129,7 @@ class DeviceConnectionViewModel @Inject constructor(
      * CSV files to the phone's Download/Mindpulse folder and uploads it to Firebase if set up.
      */
     fun onStopRecording() {
+        autoProtocol.cancel()
         viewModelScope.launch(Dispatchers.IO) {
             recording.stop()
             val sessions = recording.assembleEcgSessions()
@@ -140,6 +143,15 @@ class DeviceConnectionViewModel @Inject constructor(
             archiveAction { archiveNotice.value = ArchiveNotice.Saved(publisher.publish(id)) }
         }
     }
+
+    /** Starts the automatic session: 2 min 10 s each of Baseline, Stress task ([taskLabel]) and Recovery, then Stop and save. */
+    fun onStartAutoProtocol(taskLabel: String) {
+        assembly.value = null
+        archiveNotice.value = null
+        autoProtocol.start(taskLabel)
+    }
+
+    fun onCancelAutoProtocol() = autoProtocol.cancel()
 
     /** Sends a saved recording to Firebase again, for example after it failed without internet. */
     fun onUploadRecording(recordingId: String) {

@@ -36,6 +36,7 @@ flowchart LR
 - **Neural network in plain Kotlin.** The model needs no TensorFlow Lite or PyTorch runtime. Tests check that its output matches PyTorch to within 0.0001.
 - **A versioned Bluetooth protocol.** The firmware, the app and a Python reference share the same test vectors, so all three read each packet identically.
 - **Careful data handling.** Lost samples are counted and marked, never filled in, and the model refuses windows that contain them.
+- **One-tap study session.** The app times Baseline, Stress task and Recovery for 2 min 10 s each, labels them in the recording, then stops and saves by itself.
 - **Runs without hardware.** A built-in simulator streams artificial signals, so you can try the app without the board.
 - **Private by default.** Recordings stay on the phone unless you set up your own Firebase project.
 

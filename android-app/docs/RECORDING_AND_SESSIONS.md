@@ -89,7 +89,27 @@ While recording, the device screen offers **Baseline**, **Stress task**, **Recov
 
 Marks are labels from the protocol, never derived from the signal. They change nothing about inference eligibility.
 
+## Automatic session
+
+**Start automatic session** on the device screen runs the whole protocol with one tap. `AutoProtocolController`:
+1. starts recording, if it is not already running;
+2. marks Baseline, Stress task and Recovery for 2 min 10 s each (6.5 minutes in total), with a countdown on screen;
+3. stops and saves: CSV files, plus cloud upload if it is set up.
+
+**Phase length.** Three model windows (60 s every 30 s) need 120 s of data, and a phase holds slightly less than its wall time. The extra 10 s makes sure all three fit.
+
+**What happens when something goes wrong:**
+- **No ECG yet:** a phase's timer starts only when its mark is accepted, which needs ECG arriving.
+- **Link drop:** the phase is marked again once ECG returns, and still ends at its original time.
+- **Recording stopped by hand, or storage limit reached:** the session ends there.
+- **Cancel automatic session:** the timers stop, and the recording continues until **Stop and save**.
+
+The session runs in the application scope, so it continues on other screens. The manual phase buttons are disabled while it runs.
+
 ## Keeping a recording alive in the background
+
+**Keep the app open while recording.** Some phones drop Bluetooth packets after the screen has been off for a few minutes. The app therefore keeps the screen on while it is visible and a recording is running (`MainActivity`).
+
 
 While a recording is open (recording or saving), `RecordingKeepAlive` starts `RecordingForegroundService`:
 - a `connectedDevice` foreground service with a notification;
@@ -127,9 +147,10 @@ Shorter than one 60 s window is flagged. The Python side re-validates everything
 
 ## Tests
 
-**JVM** (`./gradlew --offline :app:testDebugUnitTest`, 141 in total):
+**JVM** (`./gradlew --offline :app:testDebugUnitTest`):
 - **Persistence and export** (36): `RecordingJournalTest` (8), `RecordingStoreTest` (14), `EcgSessionExportTest` (11), `StrictJsonTest` (3). The export tests cover the v3 GSR series too: every stored GSR sample read back, the split at a GSR gap, no voltage without DEVICE_INFO, 21 GSR rule violations, and v2 and v1 files still read.
 - **Live screen** (17): `LiveSignalBuffersTest` (11) and `LiveMonitorViewModelTest` (6).
+- **Automatic session** (5): `AutoProtocolControllerTest`.
 - **Phase marks and keep-alive** (11): `PhaseMarkerTest` (5) and `RecordingKeepAliveTest` (6). Phase marks are also covered in the journal, store and export suites:
   - v2 golden file;
   - v1 journals and exports still read;
