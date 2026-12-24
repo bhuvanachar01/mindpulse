@@ -2,6 +2,8 @@
 
 **Mindpulse records ECG and skin-response (GSR) signals from a custom ESP32-S3 sensor board, streams them to an Android phone over Bluetooth Low Energy, and estimates stress on the phone with a neural network.** The model runs locally: no server is needed.
 
+Final-year project at Malnad College of Engineering, Hassan, Karnataka.
+
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
 ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
@@ -11,6 +13,17 @@
 
 > [!IMPORTANT]
 > This is a student research prototype, not a medical device. It has not been validated on people and must not be used for diagnosis. Read [Hardware and safety](docs/HARDWARE.md) before connecting anything.
+
+## Screenshots
+
+<table>
+<tr>
+<td align="center" valign="top"><img src="docs/images/dashboard.png" width="298" alt="Dashboard showing stress level 6 of 10, heart rate 75 bpm and GSR 125.4 mV from the simulator"><br><b>Dashboard</b></td>
+<td align="center" valign="top"><img src="docs/images/history.png" width="247" alt="History showing the average stress level and heart rate for a day of simulated data"><br><b>History</b></td>
+</tr>
+</table>
+
+Both screens show the built-in simulator, not a person.
 
 ## How it works
 
@@ -89,6 +102,17 @@ These are modest results from small public datasets. They show that the pipeline
 - [Export format](android-app/docs/ECG_EXPORT_FORMAT.md)
 - [Recording and sessions](android-app/docs/RECORDING_AND_SESSIONS.md)
 - [Firebase upload](android-app/docs/FIREBASE_SETUP.md)
+
+## Team
+
+| Member | Contribution |
+|---|---|
+| [Bhuvan H S](https://github.com/bhuvanachar01) | Built the Android app |
+| Teena Raj | Team member |
+| Nikshepa D M | Team member |
+| Pavan S | Team member |
+
+**Under the guidance of** Dr. C. M. Naveen Kumar and Dr. Gowri Shankar M.
 
 ## Credits
 
