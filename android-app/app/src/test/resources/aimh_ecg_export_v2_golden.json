@@ -1,0 +1,362 @@
+{
+  "schema": "aimh.ecg-session-export.v2",
+  "exported_at_wall_ms": 1700000100000,
+  "exporter": {
+    "app_id": "com.mindful.app",
+    "app_version": "1.0"
+  },
+  "recording": {
+    "recording_id": "rec-1700000000000",
+    "storage_state": "FINALIZED",
+    "recording_status": "STOPPED",
+    "started_at_wall_ms": 1700000000000,
+    "ended_at_wall_ms": 1700000000012,
+    "integrity": {
+      "ecg_samples": 100,
+      "gsr_samples": 10,
+      "ecg_invalid_samples": 0,
+      "lost_packets": 2,
+      "lost_samples": 20,
+      "duplicate_packets": 0,
+      "malformed_values": 0,
+      "transport_overflow_events": 0,
+      "samples_discarded_at_capacity": 0,
+      "link_losses": 1,
+      "segments": 3,
+      "interrupted": false,
+      "journal_damaged": false,
+      "storage_write_failed": false,
+      "app_lossless": true,
+      "stream_complete": false,
+      "issues": ["STREAM_GAPS","LINK_LOST"]
+    },
+    "segments": [
+      {
+        "segment_index": 0,
+        "source": "aimh-device",
+        "device_id": "AA:BB:CC:DD:EE:FF",
+        "device_name": "AIMH-0C6C",
+        "started_at_wall_ms": 1700000000001,
+        "ended_at_wall_ms": 1700000000005,
+        "end_reason": "LINK_LOST",
+        "end_detail": "GATT status 8",
+        "device_info": {
+          "firmware_version": "test-fw",
+          "ecg_nominal_rate_hz": 125.0,
+          "ecg_ch2_gain": 12,
+          "ecg_ch1_gain": 4,
+          "ecg_vref_mv": 2420,
+          "gsr_full_scale_mv": 4096,
+          "gsr_nominal_rate_hz": 128,
+          "ads1292r_registers": [0,160,64,96,242,3]
+        },
+        "status_reports": [
+          {
+            "ads1292r_ready": true,
+            "ecg_streaming": true,
+            "test_signal_on": false,
+            "ads1115_ready": true,
+            "gsr_streaming": true,
+            "drdy_timeout": false,
+            "lead_off_not_monitored": true,
+            "respiration_unverified": true,
+            "gsr_unvalidated": true,
+            "mtu_too_small": false,
+            "ecg_frames": 40,
+            "ecg_missed": 0,
+            "ecg_bad_status": 0,
+            "gsr_samples": 10,
+            "gsr_timeouts": 0,
+            "ble_packets_dropped": 0,
+            "att_mtu": 185,
+            "control_rejected": 0,
+            "device_time_us": 1320000
+          }
+        ],
+        "ecg_runs": [
+          {
+            "run_index": 0,
+            "stream_segment": 1,
+            "samples": 70,
+            "invalid_samples": 0,
+            "first_sample_index": 1,
+            "last_sample_index": 90,
+            "quality_flags": ["RESPIRATION_UNVERIFIED","LEAD_OFF_NOT_MONITORED"],
+            "gaps": [
+              {
+                "after_sample_index": 40,
+                "lost_samples": 20,
+                "lost_packets": 2
+              }
+            ]
+          }
+        ],
+        "gsr_runs": [
+          {
+            "run_index": 0,
+            "stream_segment": 1,
+            "samples": 10,
+            "first_sample_index": 0,
+            "last_sample_index": 9,
+            "quality_flags": ["GSR_UNVALIDATED"],
+            "gaps": []
+          }
+        ]
+      },
+      {
+        "segment_index": 1,
+        "source": "simulated",
+        "device_id": "simulated",
+        "device_name": "AIMH simulated device",
+        "started_at_wall_ms": 1700000000006,
+        "ended_at_wall_ms": 1700000000009,
+        "end_reason": "SOURCE_CHANGED",
+        "end_detail": null,
+        "device_info": {
+          "firmware_version": "simulated (in-app)",
+          "ecg_nominal_rate_hz": 125.0,
+          "ecg_ch2_gain": 12,
+          "ecg_ch1_gain": 4,
+          "ecg_vref_mv": 2420,
+          "gsr_full_scale_mv": 4096,
+          "gsr_nominal_rate_hz": 128,
+          "ads1292r_registers": [0,160,64,96,242,3]
+        },
+        "status_reports": [],
+        "ecg_runs": [
+          {
+            "run_index": 0,
+            "stream_segment": 2,
+            "samples": 20,
+            "invalid_samples": 0,
+            "first_sample_index": 1,
+            "last_sample_index": 20,
+            "quality_flags": ["SIMULATED","RESPIRATION_UNVERIFIED","LEAD_OFF_NOT_MONITORED"],
+            "gaps": []
+          }
+        ],
+        "gsr_runs": []
+      },
+      {
+        "segment_index": 2,
+        "source": "aimh-device",
+        "device_id": "AA:BB:CC:DD:EE:FF",
+        "device_name": "AIMH-0C6C",
+        "started_at_wall_ms": 1700000000010,
+        "ended_at_wall_ms": 1700000000011,
+        "end_reason": "RECORDING_STOPPED",
+        "end_detail": null,
+        "device_info": null,
+        "status_reports": [],
+        "ecg_runs": [
+          {
+            "run_index": 0,
+            "stream_segment": 3,
+            "samples": 10,
+            "invalid_samples": 0,
+            "first_sample_index": 1,
+            "last_sample_index": 10,
+            "quality_flags": ["RESPIRATION_UNVERIFIED","LEAD_OFF_NOT_MONITORED"],
+            "gaps": []
+          }
+        ],
+        "gsr_runs": []
+      }
+    ],
+    "phase_markers": [
+      {
+        "index": 0,
+        "phase": "BASELINE",
+        "task_label": "seated rest",
+        "wall_ms": 1700000000002,
+        "segment_index": 0,
+        "device_time_us": 1152399,
+        "sample_index": 20
+      },
+      {
+        "index": 1,
+        "phase": "STRESS_TASK",
+        "task_label": "Stroop",
+        "wall_ms": 1700000000003,
+        "segment_index": 0,
+        "device_time_us": 1312819,
+        "sample_index": 40
+      },
+      {
+        "index": 2,
+        "phase": "RECOVERY",
+        "task_label": null,
+        "wall_ms": 1700000000004,
+        "segment_index": 0,
+        "device_time_us": 1633659,
+        "sample_index": 80
+      },
+      {
+        "index": 3,
+        "phase": "STRESS_TASK",
+        "task_label": "simulated task",
+        "wall_ms": 1700000000007,
+        "segment_index": 1,
+        "device_time_us": 1072189,
+        "sample_index": 10
+      },
+      {
+        "index": 4,
+        "phase": null,
+        "task_label": null,
+        "wall_ms": 1700000000008,
+        "segment_index": 1,
+        "device_time_us": 1152399,
+        "sample_index": 20
+      }
+    ]
+  },
+  "participant_id": null,
+  "participant_id_status": "NOT_COLLECTED",
+  "sessions": [
+    {
+      "session_id": "rec-1700000000000/seg0/run0/s0",
+      "segment_index": 0,
+      "run_index": 0,
+      "source": "aimh-device",
+      "device_id": "AA:BB:CC:DD:EE:FF",
+      "nominal_sampling_rate_hz": 125.0,
+      "measured_sampling_rate_hz": 124.67273407305822,
+      "n_samples": 40,
+      "first_sample_index": 1,
+      "units": {
+        "ecg": "adc_counts",
+        "device_time": "us_since_device_boot"
+      },
+      "timing": "PACKET_FIRST_SAMPLE_EXACT_INTRA_PACKET_EVENLY_SPACED",
+      "ecg_conversion": {
+        "vref_mv": 2420,
+        "gain": 12,
+        "full_scale_counts": 8388607
+      },
+      "quality_flags": ["RESPIRATION_UNVERIFIED","LEAD_OFF_NOT_MONITORED"],
+      "start_reason": "run start",
+      "end_reason": "index gap: 20 samples lost",
+      "inference_eligibility": {
+        "eligible": false,
+        "reasons": [
+          "AIMH device ECG path is not validated (device runs at 125 Hz, where the R-peak detector is not validated; no resampling is applied)",
+          "sampling rate 125 Hz is not supported (validated: 256 Hz); nothing is resampled"
+        ],
+        "shorter_than_one_window": true
+      },
+      "protocol_phases": [
+        {
+          "phase": "BASELINE",
+          "task_label": "seated rest",
+          "after_device_time_us": 1152399,
+          "until_device_time_us": 1312819
+        }
+      ],
+      "data_sha256": "07ad82f04cff2622e5159f38b88bcce6ffd2961e8654407e302399aa0f1fddca",
+      "device_time_us": [1000000,1008021,1016042,1024063,1032084,1040105,1048126,1056147,1064168,1072189,1080210,1088231,1096252,1104273,1112294,1120315,1128336,1136357,1144378,1152399,1160420,1168441,1176462,1184483,1192504,1200525,1208546,1216567,1224588,1232609,1240630,1248651,1256672,1264693,1272714,1280735,1288756,1296777,1304798,1312819],
+      "ecg_counts": [3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96,99,102,105,108,111,114,117,120]
+    },
+    {
+      "session_id": "rec-1700000000000/seg0/run0/s1",
+      "segment_index": 0,
+      "run_index": 0,
+      "source": "aimh-device",
+      "device_id": "AA:BB:CC:DD:EE:FF",
+      "nominal_sampling_rate_hz": 125.0,
+      "measured_sampling_rate_hz": 124.67273407305822,
+      "n_samples": 30,
+      "first_sample_index": 61,
+      "units": {
+        "ecg": "adc_counts",
+        "device_time": "us_since_device_boot"
+      },
+      "timing": "PACKET_FIRST_SAMPLE_EXACT_INTRA_PACKET_EVENLY_SPACED",
+      "ecg_conversion": {
+        "vref_mv": 2420,
+        "gain": 12,
+        "full_scale_counts": 8388607
+      },
+      "quality_flags": ["RESPIRATION_UNVERIFIED","LEAD_OFF_NOT_MONITORED"],
+      "start_reason": "index gap: 20 samples lost",
+      "end_reason": "run end",
+      "inference_eligibility": {
+        "eligible": false,
+        "reasons": [
+          "AIMH device ECG path is not validated (device runs at 125 Hz, where the R-peak detector is not validated; no resampling is applied)",
+          "sampling rate 125 Hz is not supported (validated: 256 Hz); nothing is resampled"
+        ],
+        "shorter_than_one_window": true
+      },
+      "protocol_phases": [
+        {
+          "phase": "STRESS_TASK",
+          "task_label": "Stroop",
+          "after_device_time_us": 1312819,
+          "until_device_time_us": 1633659
+        },
+        {
+          "phase": "RECOVERY",
+          "task_label": null,
+          "after_device_time_us": 1633659,
+          "until_device_time_us": null
+        }
+      ],
+      "data_sha256": "9db56c5eee769b563486095b46b3eddd2b356075edab1b832ebd0027a95d7e4a",
+      "device_time_us": [1481260,1489281,1497302,1505323,1513344,1521365,1529386,1537407,1545428,1553449,1561470,1569491,1577512,1585533,1593554,1601575,1609596,1617617,1625638,1633659,1641680,1649701,1657722,1665743,1673764,1681785,1689806,1697827,1705848,1713869],
+      "ecg_counts": [183,186,189,192,195,198,201,204,207,210,213,216,219,222,225,228,231,234,237,240,243,246,249,252,255,258,261,264,267,270]
+    },
+    {
+      "session_id": "rec-1700000000000/seg1/run0/s0",
+      "segment_index": 1,
+      "run_index": 0,
+      "source": "simulated",
+      "device_id": "simulated",
+      "nominal_sampling_rate_hz": 125.0,
+      "measured_sampling_rate_hz": 124.67273407305822,
+      "n_samples": 20,
+      "first_sample_index": 1,
+      "units": {
+        "ecg": "adc_counts",
+        "device_time": "us_since_device_boot"
+      },
+      "timing": "PACKET_FIRST_SAMPLE_EXACT_INTRA_PACKET_EVENLY_SPACED",
+      "ecg_conversion": {
+        "vref_mv": 2420,
+        "gain": 12,
+        "full_scale_counts": 8388607
+      },
+      "quality_flags": ["SIMULATED","RESPIRATION_UNVERIFIED","LEAD_OFF_NOT_MONITORED"],
+      "start_reason": "run start",
+      "end_reason": "run end",
+      "inference_eligibility": {
+        "eligible": false,
+        "reasons": [
+          "simulated data is never processed for inference",
+          "sampling rate 125 Hz is not supported (validated: 256 Hz); nothing is resampled"
+        ],
+        "shorter_than_one_window": true
+      },
+      "protocol_phases": [
+        {
+          "phase": "STRESS_TASK",
+          "task_label": "simulated task",
+          "after_device_time_us": 1072189,
+          "until_device_time_us": 1152399
+        }
+      ],
+      "data_sha256": "78a1daa38920eeaf4a1603b8548fc86564997020219389449b9be24cbaabe72e",
+      "device_time_us": [1000000,1008021,1016042,1024063,1032084,1040105,1048126,1056147,1064168,1072189,1080210,1088231,1096252,1104273,1112294,1120315,1128336,1136357,1144378,1152399],
+      "ecg_counts": [3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60]
+    }
+  ],
+  "excluded_sessions": [
+    {
+      "session_id": "rec-1700000000000/seg2/run0/s0",
+      "segment_index": 2,
+      "run_index": 0,
+      "n_samples": 10,
+      "reason": "no nominal sampling rate: DEVICE_INFO was not received for this segment"
+    }
+  ]
+}

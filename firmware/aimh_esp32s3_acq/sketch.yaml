@@ -1,0 +1,5 @@
+# arduino-cli project file: board settings for the ESP32-S3 N16R8
+# (16 MB quad flash, 8 MB octal PSRAM). Verified against the installed
+# esp32:esp32 3.3.12 boards.txt options. USB settings are left at core defaults;
+# see docs/SETUP.md if you use the board's native USB port instead of the UART port.
+default_fqbn: esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,FlashMode=qio

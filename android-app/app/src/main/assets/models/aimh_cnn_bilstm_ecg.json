@@ -1,0 +1,279 @@
+{
+ "format": "aimh.cnn-bilstm-kotlin.v1",
+ "model_id": "MT1-CNN-BILSTM-ECG (mp_cnn_bilstm_ecg__PRIMARY)",
+ "source_bundle_sha256": "7bcae1edb3a732bf87e4be488052fc05a8a6b368de871b1976eb13437c55a426",
+ "input": {
+  "signal": "single-lead ECG",
+  "rate_hz": 125.0,
+  "samples": 7500,
+  "window_s": 60.0,
+  "stride_s": 30.0
+ },
+ "preprocessing": {
+  "filter": "Butterworth order 4 band-pass 0.5-40 Hz, zero-phase (sosfiltfilt, odd padding) on the 60 s window",
+  "sos": [
+   [
+    0.19744805873342333,
+    0.39489611746684666,
+    0.19744805873342333,
+    1.0,
+    0.45081591924286224,
+    0.08769853001207766
+   ],
+   [
+    1.0,
+    2.0,
+    1.0,
+    1.0,
+    0.6318193524516698,
+    0.4904478740200858
+   ],
+   [
+    1.0,
+    -2.0,
+    1.0,
+    1.0,
+    -1.9534811854259448,
+    0.9541155025664665
+   ],
+   [
+    1.0,
+    -2.0,
+    1.0,
+    1.0,
+    -1.9805354340983783,
+    0.9811639635967695
+   ]
+  ],
+  "zi": [
+   [
+    0.3158992389251511,
+    0.15242825534309387
+   ],
+   [
+    0.45419777160588076,
+    0.03881687541920583
+   ],
+   [
+    -0.9675450692644022,
+    0.9675450692644046
+   ],
+   [
+    -0.0,
+    0.0
+   ]
+  ],
+  "padlen": 27,
+  "normalisation": "(x - median) / (1.4826 * MAD), clipped to +/-20; MAD < 1e-9 refused as flat",
+  "clip": 20.0
+ },
+ "architecture": {
+  "conv_channels": [
+   32,
+   64,
+   128
+  ],
+  "conv_kernels": [
+   7,
+   7,
+   5
+  ],
+  "pools": [
+   4,
+   4,
+   4
+  ],
+  "padding": "kernel // 2",
+  "batchnorm": "folded into conv weights",
+  "lstm_hidden": 64,
+  "lstm_gate_order": "i, f, g, o (PyTorch)",
+  "pooling": "concat(mean over time, max over time) of the bidirectional LSTM output [forward, backward]",
+  "head": [
+   256,
+   32,
+   1
+  ],
+  "activation": "ReLU",
+  "output": "sigmoid"
+ },
+ "tensors": [
+  {
+   "name": "conv0.weight",
+   "shape": [
+    32,
+    1,
+    7
+   ],
+   "offset": 0,
+   "count": 224
+  },
+  {
+   "name": "conv0.bias",
+   "shape": [
+    32
+   ],
+   "offset": 224,
+   "count": 32
+  },
+  {
+   "name": "conv1.weight",
+   "shape": [
+    64,
+    32,
+    7
+   ],
+   "offset": 256,
+   "count": 14336
+  },
+  {
+   "name": "conv1.bias",
+   "shape": [
+    64
+   ],
+   "offset": 14592,
+   "count": 64
+  },
+  {
+   "name": "conv2.weight",
+   "shape": [
+    128,
+    64,
+    5
+   ],
+   "offset": 14656,
+   "count": 40960
+  },
+  {
+   "name": "conv2.bias",
+   "shape": [
+    128
+   ],
+   "offset": 55616,
+   "count": 128
+  },
+  {
+   "name": "lstm.weight_ih",
+   "shape": [
+    256,
+    128
+   ],
+   "offset": 55744,
+   "count": 32768
+  },
+  {
+   "name": "lstm.weight_hh",
+   "shape": [
+    256,
+    64
+   ],
+   "offset": 88512,
+   "count": 16384
+  },
+  {
+   "name": "lstm.bias_ih",
+   "shape": [
+    256
+   ],
+   "offset": 104896,
+   "count": 256
+  },
+  {
+   "name": "lstm.bias_hh",
+   "shape": [
+    256
+   ],
+   "offset": 105152,
+   "count": 256
+  },
+  {
+   "name": "lstm.weight_ih_reverse",
+   "shape": [
+    256,
+    128
+   ],
+   "offset": 105408,
+   "count": 32768
+  },
+  {
+   "name": "lstm.weight_hh_reverse",
+   "shape": [
+    256,
+    64
+   ],
+   "offset": 138176,
+   "count": 16384
+  },
+  {
+   "name": "lstm.bias_ih_reverse",
+   "shape": [
+    256
+   ],
+   "offset": 154560,
+   "count": 256
+  },
+  {
+   "name": "lstm.bias_hh_reverse",
+   "shape": [
+    256
+   ],
+   "offset": 154816,
+   "count": 256
+  },
+  {
+   "name": "head0.weight",
+   "shape": [
+    32,
+    256
+   ],
+   "offset": 155072,
+   "count": 8192
+  },
+  {
+   "name": "head0.bias",
+   "shape": [
+    32
+   ],
+   "offset": 163264,
+   "count": 32
+  },
+  {
+   "name": "head1.weight",
+   "shape": [
+    1,
+    32
+   ],
+   "offset": 163296,
+   "count": 32
+  },
+  {
+   "name": "head1.bias",
+   "shape": [
+    1
+   ],
+   "offset": 163328,
+   "count": 1
+  }
+ ],
+ "threshold": 0.5,
+ "label_meaning": {
+  "1": "window resembles the STRESS-protocol condition the model was trained on",
+  "0": "window resembles rest / recovery"
+ },
+ "evidence": {
+  "multiphysio_held_out_test": {
+   "accuracy": 0.717741935483871,
+   "balanced_accuracy": 0.6592210767468499,
+   "roc_auc": 0.7632684230622375,
+   "n_windows": 124
+  },
+  "multiphysio_test_participants": 5,
+  "wesad_external": {
+   "accuracy": 0.6344435418359058,
+   "balanced_accuracy": 0.7447923947993849,
+   "roc_auc": 0.8571438557248706,
+   "n_windows": 1231
+  }
+ },
+ "not_validated": "Not validated on AIMH ADS1292R recordings or any human device data. Research estimate of a protocol condition, not a measurement of psychological stress, not a diagnosis.",
+ "weights_sha256": "fae5f5a3da4e7d9cfd2082bd9b362a52f74c8744067e895ce768c157bfb9a59f"
+}

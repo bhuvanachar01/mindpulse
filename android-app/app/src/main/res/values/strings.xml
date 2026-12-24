@@ -1,0 +1,368 @@
+<resources>
+    <string name="app_name">Mindpulse</string>
+
+    <string name="destination_dashboard">Dashboard</string>
+    <string name="destination_live_monitor">Live Monitor</string>
+    <string name="destination_insights">Insights</string>
+    <string name="destination_history">History</string>
+    <string name="destination_device_connection">Device Connection</string>
+
+    <string name="dashboard_open_device_connection">Open device connection</string>
+
+    <string name="demonstration_notice_title">About these values</string>
+    <string name="demonstration_notice_message">Values come from the AIMH board, or from the in-app simulator when it is selected (synthetic signals, not a person). The stress estimate comes from a research model running on this phone: it is not validated on this device and is not a diagnosis.</string>
+
+    <string name="section_recommendations">Recommendations</string>
+
+    <string name="vital_heart_rate">Heart rate</string>
+    <string name="vital_heart_rate_unit">bpm</string>
+    <string name="vital_spo2">SpO₂</string>
+    <string name="vital_spo2_unit">%</string>
+    <string name="vital_respiration">Respiration</string>
+    <string name="vital_respiration_unit">breaths/min</string>
+    <string name="vital_skin_conductance">GSR</string>
+    <string name="vital_skin_conductance_unit">mV</string>
+
+    <string name="ecg_card_title">ECG preview</string>
+    <string name="ecg_card_subtitle">Last 5 s of ECG, %1$d Hz</string>
+
+    <string name="monitoring_status_source">Source</string>
+    <string name="monitoring_status_sample_rate">Sample rate</string>
+    <string name="monitoring_status_sample_rate_value">%1$d Hz</string>
+    <string name="monitoring_status_last_update">Last update</string>
+
+    <string name="stress_score_title">Stress score</string>
+    <string name="stress_score_value">Level %1$d / 10</string>
+    <string name="stress_category_relaxed">Relaxed</string>
+    <string name="stress_category_normal">All good</string>
+    <string name="stress_category_stress">Elevated</string>
+    <string name="stress_category_highly_stressed">Out of range</string>
+    <string name="stress_disclaimer">Research estimate of a protocol condition. Not validated on this device; not a diagnosis.</string>
+
+    <string name="device_connection_back">Back</string>
+    <string name="device_connection_hardware_section">Hardware for the planned wearable</string>
+    <string name="device_connection_hardware_esp32">ESP32-S3 N16R8 development board</string>
+    <string name="device_connection_hardware_ads1292r">ProtoCentral ADS1292R ECG and respiration breakout</string>
+    <string name="device_connection_hardware_ads1115">ADS1115 16-bit ADC</string>
+    <string name="device_connection_hardware_gsr">GSR Sensor V2.0 with finger electrodes</string>
+    <string name="device_connection_hardware_electrodes">ECG electrodes and leads: RA, LA, RL</string>
+    <string name="device_connection_hardware_power">Power: board USB port only. The 5 V regulator and power bank are not verified; do not use them</string>
+    <string name="device_connection_ble_notice_message">Connects straight to the AIMH board over Bluetooth Low Energy (AIMH protocol v1); no laptop relays the data. Tested with the board on 27 October 2026 using its internal test signal, not yet on a person. The live ECG and GSR are on the Live screen. Dashboard, Insights and History show the on-phone model\'s estimates from this data: research estimates, not validated on this device.</string>
+
+    <!-- Sensor link (AIMH BLE protocol v1) -->
+    <string name="sensor_link_section">Sensor link</string>
+    <string name="sensor_link_intro">Raw ADC data from the AIMH acquisition device, or from a simulator inside the app. Nothing here is a heart rate, a conductance or a stress result.</string>
+    <string name="sensor_source_simulated">Simulated device</string>
+    <string name="sensor_source_ble">AIMH device (Bluetooth)</string>
+    <string name="sensor_link_scan">Scan</string>
+    <string name="sensor_link_stop_scan">Stop scan</string>
+    <string name="sensor_link_connect">Connect</string>
+    <string name="sensor_link_disconnect">Disconnect</string>
+    <string name="sensor_state_idle">Not connected</string>
+    <string name="sensor_state_scanning">Scanning for AIMH devices…</string>
+    <string name="sensor_state_no_ble">This phone does not support Bluetooth Low Energy.</string>
+    <string name="sensor_state_bluetooth_off">Bluetooth is off. Turn it on, then scan again.</string>
+    <string name="sensor_state_permission">Bluetooth permission is needed to find and connect to the device.</string>
+    <string name="sensor_state_connecting">Connecting to %1$s (attempt %2$d)…</string>
+    <string name="sensor_state_connected">Connected to %1$s, MTU %2$d</string>
+    <string name="sensor_state_connected_mtu_small">Connected to %1$s, but MTU %2$d is below the protocol minimum of 91: the device will not send data.</string>
+    <string name="sensor_state_reconnecting">Link lost. Reconnecting in %1$.1f s (attempt %2$d of %3$d). Last error: %4$s</string>
+    <string name="sensor_state_disconnected_user">Disconnected</string>
+    <string name="sensor_state_disconnected_gave_up">Disconnected after all reconnection attempts failed</string>
+    <string name="sensor_state_disconnected_source">Disconnected because the source changed</string>
+    <string name="sensor_cmd_start">Start ECG + GSR</string>
+    <string name="sensor_cmd_stop">Stop</string>
+    <string name="sensor_cmd_test_on">Test signal on</string>
+    <string name="sensor_cmd_test_off">Test signal off</string>
+    <string name="sensor_cmd_test_note">The test signal can only change while streaming is stopped.</string>
+    <string name="sensor_flag_simulated">SIMULATED: generated in the app, not a measurement</string>
+    <string name="sensor_flag_test_signal">ECG is the ADS1292R internal test signal, not electrodes</string>
+    <string name="sensor_flag_respiration">Respiration channel is unverified</string>
+    <string name="sensor_flag_lead_off">Electrode contact is not monitored: a flat or noisy trace may mean no contact</string>
+    <string name="sensor_flag_gap">Samples were lost before this data</string>
+    <string name="sensor_flag_gsr">GSR is an unvalidated raw voltage, not skin conductance</string>
+    <string name="sensor_stats_ecg">ECG: %1$d packets, %2$d samples; lost %3$d packets, %4$d samples; %5$d invalid</string>
+    <string name="sensor_stats_gsr">GSR: %1$d packets, %2$d samples; lost %3$d packets, %4$d samples</string>
+    <string name="sensor_stats_errors">Rejected packets: %1$d; duplicates: %2$d; stream segments: %3$d</string>
+    <string name="sensor_stats_last_error">Last rejected packet: %1$s</string>
+    <string name="sensor_device_counters">Device: %1$d frames missed, %2$d bad frames, %3$d GSR timeouts, %4$d BLE drops, MTU %5$d</string>
+    <string name="sensor_device_drdy_timeout">Device reports no ECG data-ready signal for over 1 s.</string>
+    <string name="sensor_device_mtu_too_small">Device reports the MTU is too small to send data.</string>
+    <string name="sensor_device_info">Firmware %1$s; ECG %2$.2f Hz nominal, gain %3$d; GSR range ±%4$d mV</string>
+    <string name="recording_status_idle">Not recording</string>
+    <string name="recording_status_recording">Recording every received sample</string>
+    <string name="recording_status_stopped">Recording stopped</string>
+    <string name="recording_status_capacity">Recording stopped: storage limit reached, later samples discarded and counted</string>
+    <string name="recording_start">Start recording</string>
+    <string name="recording_stop">Stop and save</string>
+    <string name="recording_counts">Stored: %1$d ECG and %2$d GSR samples in %3$d segments; link lost %4$d times</string>
+    <string name="recording_losses">Lost: %1$d packets, %2$d samples; rejected values %3$d; transport overflow %4$d; discarded at capacity %5$d</string>
+    <string name="recording_app_lossless">The app stored every sample it received.</string>
+    <string name="recording_app_lossy">The app could not store everything it received (see the counts above).</string>
+    <string name="recording_stream_complete">The stream was continuous: no gaps and no link loss.</string>
+    <string name="recording_stream_incomplete">The stream was not continuous: gaps or link losses are recorded, never filled in.</string>
+    <string name="recording_simulated">Contains SIMULATED data, which never enters the inference path.</string>
+    <string name="recording_sessions">ECG sessions assembled: %1$d; eligible for inference: %2$d</string>
+    <string name="recording_saving">Saving to phone storage as it records.</string>
+    <string name="recording_background_protected">Keeps recording with the screen off or in another app (see the notification).</string>
+    <string name="recording_background_unprotected">Not protected in the background: keep this screen open while recording. Android may stop the app otherwise (Bluetooth permission needed).</string>
+    <string name="recording_notification_channel">Sensor recording</string>
+    <string name="recording_notification_title">Mindpulse is recording</string>
+    <string name="recording_notification_text">Raw ECG and GSR from the sensor link are being saved on this phone.</string>
+    <string name="sensor_command_failed">Could not send "%1$s" to the device. Check the connection and try again.</string>
+    <string name="recording_saved">Saved on the phone.</string>
+    <string name="recording_save_failed">Not saved completely (%1$s). This recording is not called lossless.</string>
+    <string name="recording_saved_title">Saved recordings (%1$d)</string>
+    <string name="recording_saved_item">%1$s · %2$s · %3$d ECG, %4$d GSR samples</string>
+    <string name="recording_state_open">being recorded</string>
+    <string name="recording_state_finalized">closed normally</string>
+    <string name="recording_state_recovered">interrupted, recovered</string>
+    <string name="recording_state_write_failed">saving failed part-way</string>
+    <string name="recording_state_damaged">damaged</string>
+    <string name="recording_verdict_complete">Complete: no gaps, no losses.</string>
+    <string name="recording_verdict_issues">Not complete: %1$s</string>
+    <string name="recording_export">Export ECG</string>
+    <string name="phase_current">Protocol phase: %1$s %2$s</string>
+    <string name="phase_none">Protocol phase: none marked</string>
+    <string name="phase_waiting_for_ecg">Phase marks need ECG arriving: start the stream first.</string>
+    <string name="phase_task_label">Task name (optional, e.g. Stroop)</string>
+    <string name="phase_baseline">Baseline</string>
+    <string name="phase_stress_task">Stress task</string>
+    <string name="phase_recovery">Recovery</string>
+    <string name="phase_end">End phase</string>
+    <string name="recording_delete">Delete</string>
+    <string name="recording_cancel">Cancel</string>
+    <string name="recording_delete_confirm_title">Delete saved recording?</string>
+    <string name="recording_delete_confirm_text">%1$s will be removed from this phone. Exported files are kept.</string>
+    <string name="sensor_open_live">Open Live Monitor</string>
+    <string name="sensor_open_live_hint">The live ECG trace, GSR reading and signal quality are on the Live screen.</string>
+    <string name="sensor_diagnostics_title">Diagnostics</string>
+    <string name="sensor_diagnostics_show">Show</string>
+    <string name="sensor_diagnostics_hide">Hide</string>
+    <string name="sensor_diagnostics_summary">ECG %1$d and GSR %2$d samples received; %3$d lost, %4$d invalid; device bad frames %5$d</string>
+
+    <!-- Live monitor (real sensor data) -->
+    <string name="live_banner_simulated">SIMULATED: generated inside the app, not a measurement. Recordings made from it are marked simulated and never treated as real data.</string>
+    <string name="live_banner_test_signal">ECG is the ADS1292R internal test signal, not electrodes.</string>
+    <string name="live_source_simulated">Source: simulator inside the app</string>
+    <string name="live_source_ble">Source: AIMH device over Bluetooth</string>
+    <string name="live_firmware">Firmware %1$s</string>
+    <string name="live_recording">Recording</string>
+    <string name="live_recording_phase">Recording · protocol phase: %1$s</string>
+    <string name="live_link_hint">Connect the board and start the stream in Device Connection. Nothing is shown until real data arrives.</string>
+    <string name="live_open_device_connection">Open Device Connection</string>
+    <string name="live_ecg_title">ECG</string>
+    <string name="live_ecg_subtitle">Raw ADS1292R channel 2, auto-scaled, last %1$.0f s</string>
+    <string name="live_ecg_rate">%1$.0f Hz nominal · %2$.1f Hz measured from device timestamps</string>
+    <string name="live_ecg_rate_nominal">%1$.0f Hz nominal · measuring…</string>
+    <string name="live_ecg_rate_unknown">Sampling rate not reported yet</string>
+    <string name="live_ecg_no_data">No ECG arriving. Start the stream (Start ECG + GSR) in Device Connection.</string>
+    <string name="live_ecg_stale">No new ECG for %1$.1f s: the faded trace is the last data received.</string>
+    <string name="live_ecg_ok">Continuous: no lost or invalid samples in view.</string>
+    <string name="live_issue_lost">%1$d samples lost in view (drawn as breaks, not filled in).</string>
+    <string name="live_issue_invalid">%1$d invalid samples in view (drawn as breaks).</string>
+    <string name="live_issue_bad_frames">Device reports %1$d bad frames since the stream started: check the wiring.</string>
+    <string name="live_ecg_totals">This link: %1$d ECG samples lost, %2$d invalid.</string>
+    <string name="live_gsr_title">GSR</string>
+    <string name="live_gsr_subtitle">GSR Sensor V2.0 through the ADS1115, latest reading</string>
+    <string name="live_gsr_no_data">No GSR arriving.</string>
+    <string name="live_gsr_value_mv">%1$.1f mV</string>
+    <string name="live_gsr_value_caption">at the ADC input (raw %1$d)</string>
+    <string name="live_gsr_value_raw">raw %1$d</string>
+    <string name="live_gsr_trend_empty">No GSR trend yet.</string>
+    <string name="live_gsr_trend_mv">Last 30 s, mV at the ADC input, one point per 0.1 s.</string>
+    <string name="live_gsr_trend_raw">Last 30 s, raw ADC counts (range not reported yet), one point per 0.1 s.</string>
+    <string name="live_gsr_stale">No new GSR for %1$.1f s.</string>
+    <string name="live_gsr_rate">%1$d Hz nominal</string>
+    <string name="live_gsr_totals">This link: %1$d GSR samples lost; device GSR timeouts %2$d.</string>
+    <string name="live_gsr_units_note">Not skin conductance: the GSR sensor is not calibrated, so no µS value is shown.</string>
+    <string name="live_stress_title">Stress estimate</string>
+    <string name="recording_exported">Exported %1$d ECG sessions (%2$d excluded, %3$d eligible for inference) and %4$d GSR samples in %5$d series to %6$s, read back and verified.</string>
+
+    <string name="state_loading">Loading</string>
+
+    <string name="section_current_stress">Current stress</string>
+    <string name="section_stress_trend">Stress trend</string>
+    <string name="stress_trend_subtitle">Average model score per recording day, oldest on the left.</string>
+    <string name="stress_trend_empty">No analysed recordings yet. Record ECG on Device Connection; every saved recording is analysed on this phone.</string>
+
+    <string name="persistent_alert_days">Recording days in a row: %1$d</string>
+    <string name="persistent_alert_view_details">View details</string>
+    <string name="persistent_alert_close">Close</string>
+    <string name="persistent_alert_disclaimer">Computed on this phone from your saved recordings by a research model. No one was contacted and nothing was sent.</string>
+
+    <string name="history_range_three_days">3 days</string>
+    <string name="history_range_seven_days">7 days</string>
+    <string name="history_range_all">All</string>
+    <string name="section_daily_summaries">Daily summaries</string>
+    <string name="section_selected_day">Selected day</string>
+    <string name="history_empty">No analysed recordings yet. Record ECG on Device Connection; every saved recording is analysed on this phone.</string>
+    <string name="history_average_stress">Average stress level</string>
+    <string name="history_average_heart_rate">Average heart rate</string>
+    <string name="history_heart_rate_summary">%1$d bpm average</string>
+    <string name="history_detail_note">Mean of the model\'s scores over every 60 s window of this day\'s saved recordings. Research estimate, not a diagnosis.</string>
+
+    <!-- Mindpulse brand -->
+    <string name="brand_name">Mindpulse</string>
+    <string name="brand_logo_description">Mindpulse logo</string>
+
+    <!-- Login -->
+    <string name="login_welcome_title">Welcome back</string>
+    <string name="login_welcome_subtitle">Sign in to continue monitoring your wellbeing.</string>
+    <string name="login_email_label">Email address</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_remember_me">Remember me</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_sign_in">Sign in</string>
+    <string name="login_demo_notice">Demonstration sign-in. No account is created, no password is stored, and nothing leaves this device.</string>
+    <string name="login_error_email">Enter an email address to continue.</string>
+    <string name="login_error_password">Enter a password to continue.</string>
+
+    <!-- Dashboard (Mindpulse) -->
+    <string name="dashboard_greeting">Good day</string>
+    <string name="dashboard_demo_patient">local profile</string>
+    <string name="dashboard_state_caption_relaxed">Level 1–3. Your last minute of ECG looks like the rest condition the model was trained on.</string>
+    <string name="dashboard_state_caption_normal">Level 4–5. Your last minute of ECG is closer to rest than to the stress task.</string>
+    <string name="dashboard_state_caption_stress">Level 6–8. Your last minute of ECG looks like the stress-task condition the model was trained on.</string>
+    <string name="dashboard_state_caption_highly_stressed">Level 9–10. Your last minute of ECG strongly looks like the stress-task condition.</string>
+    <string name="dashboard_state_score">Level %1$d of 10</string>
+    <string name="dashboard_vitals_heading">Vitals</string>
+    <string name="dashboard_start_monitoring">Start monitoring</string>
+    <string name="dashboard_ecg_heading">ECG</string>
+    <string name="dashboard_ecg_open">Open live monitor</string>
+
+    <!-- Live Monitor -->
+
+    <!-- Insights -->
+    <string name="insights_timeline_subtitle">Model category for each recording day, oldest first.</string>
+    <string name="insights_pattern_title">Repeated high-stress pattern</string>
+
+    <string name="history_score_short">Level %1$d</string>
+
+    <!-- Device connection -->
+
+    <!-- Profile -->
+    <string name="destination_profile">Profile</string>
+    <string name="profile_demo_account">Demonstration account</string>
+    <string name="profile_section_device">Device</string>
+    <string name="profile_connected_device">Connected device</string>
+    <string name="profile_connected_device_subtitle">Sensor link, recordings and export</string>
+    <string name="profile_section_about">About</string>
+    <string name="profile_about">About Mindpulse</string>
+    <string name="profile_version">Version %1$s</string>
+    <string name="profile_personal_information">Study profile</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_privacy">Privacy and data</string>
+    <string name="profile_help">Help</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_sign_out_subtitle">Return to the sign-in screen</string>
+
+    <!-- Forgot password -->
+    <string name="forgot_title">Reset your password</string>
+    <string name="forgot_subtitle">Enter the email address for your account.</string>
+    <string name="forgot_send_reset_link">Send reset link</string>
+    <string name="forgot_back_to_sign_in">Back to sign in</string>
+    <string name="forgot_demo_notice">Presentation only. No email is sent and no password is reset in this build.</string>
+
+    <!-- Sign up -->
+    <string name="signup_title">Create your account</string>
+    <string name="signup_subtitle">Set up a Mindpulse account to begin monitoring.</string>
+    <string name="signup_full_name">Full name</string>
+    <string name="signup_confirm_password">Confirm password</string>
+    <string name="signup_terms">I accept the terms of use and privacy policy.</string>
+    <string name="signup_create_account">Create account</string>
+    <string name="signup_demo_notice">Presentation only. No account is created and nothing is sent in this build.</string>
+    <string name="login_no_account">New to Mindpulse?</string>
+    <string name="login_sign_up">Create an account</string>
+
+    <string name="destination_live_monitor_short">Live</string>
+
+    <string name="device_state_connected">Connected</string>
+    <string name="device_state_connecting">Connecting</string>
+    <string name="device_state_not_connected">Not connected</string>
+    <string name="data_origin_device">AIMH board · research estimate</string>
+    <string name="data_origin_simulator">Simulator · not a person</string>
+    <string name="data_origin_none">No data yet</string>
+    <string name="dashboard_state_none">No estimate</string>
+    <string name="vital_heart_rate_note">From the last 60 s of ECG.</string>
+    <string name="vital_gsr_note">Raw sensor voltage, uncalibrated.</string>
+    <string name="history_heart_rate_none">No reliable heart rate</string>
+    <string name="live_stress_note">Research model on this phone. Not validated on AIMH recordings; not a diagnosis.</string>
+    <string name="live_stress_value">%1$s · level %2$d of 10</string>
+    <string name="live_stress_window">Estimate for the 60 s ending %1$s; updated every 30 s.</string>
+    <string name="live_stress_warming">Collecting 60 s of uninterrupted ECG: %1$d of 60 s.</string>
+    <string name="live_stress_no_stream">No ECG stream yet.</string>
+    <string name="live_stress_test_signal">Internal test signal: not human ECG, so no estimate.</string>
+    <string name="live_stress_rate">ECG rate is not 125 Hz: the model cannot be applied.</string>
+    <string name="live_stress_model_error">The on-phone model could not be loaded.</string>
+    <string name="live_stress_simulated">Simulated signal: not a person.</string>
+    <string name="live_heart_rate">Heart rate %1$d bpm (last 60 s)</string>
+    <string name="live_heart_rate_none">Heart rate: %1$s</string>
+    <string name="history_simulated_note">This day includes simulated data from the in-app simulator: not a person.</string>
+
+    <string name="recording_participant_current">New recordings are tagged with participant %1$s (change it in Profile, Study profile).</string>
+    <string name="recording_participant_none">No participant set: new recordings are saved without an ID. Set one in Profile, Study profile.</string>
+    <string name="recording_participant_saved">Participant %1$s</string>
+    <string name="recording_participant_saved_none">No participant ID</string>
+    <string name="recording_participant_set">Set ID</string>
+    <string name="recording_participant_dialog_title">Participant for %1$s</string>
+    <string name="study_participant_label">Participant ID</string>
+    <string name="study_participant_hint">AIMH-P001 to AIMH-P999 (main study) or AIMH-T01 to AIMH-T99 (pilot). Never a name. Leave empty for none.</string>
+    <string name="study_participant_invalid">Use AIMH-P### or AIMH-T##, for example AIMH-P001. Names are not allowed.</string>
+    <string name="study_save">Save</string>
+
+    <string name="page_back">Back</string>
+    <string name="profile_section_study">Study and data</string>
+    <string name="profile_study_subtitle">Participant %1$s · new recordings are tagged with it</string>
+    <string name="profile_study_subtitle_none">No participant set · recordings are saved without an ID</string>
+    <string name="profile_privacy_subtitle">Saved recordings on this phone: %1$d · what is stored, delete</string>
+    <string name="profile_notifications_subtitle">The recording notification keeps a session running with the screen off; opens Android settings</string>
+    <string name="profile_help_subtitle">Connecting, recording, exporting, and what the estimate means</string>
+    <string name="profile_header_participant">Participant %1$s</string>
+    <string name="profile_header_no_participant">No participant selected</string>
+    <string name="profile_header_operator">Operator %1$s · local profile</string>
+    <string name="study_profile_title">Study profile</string>
+    <string name="study_profile_intro">Set the pseudonymous code of the participant you are recording now. Every new recording is tagged with it, and the code is written into its export, so the laptop can check it at ingestion. You can also correct a saved recording\'s code on Device Connection.</string>
+    <string name="study_initials_label">Operator initials (optional)</string>
+    <string name="study_initials_hint">2 to 4 letters. Kept on this phone only; not written into exports.</string>
+    <string name="study_profile_where_title">Where this is kept</string>
+    <string name="study_profile_where">In the app\'s private storage on this phone. Names never belong here: the code links to a person only through the consent records your study keeps separately.</string>
+    <string name="privacy_title">Privacy and data</string>
+    <string name="privacy_stored_title">What is stored on this phone</string>
+    <string name="privacy_stored_recordings">Saved recordings: %1$d (%2$s MB) in the app\'s private storage. Analysed by the model: %3$d.</string>
+    <string name="privacy_stored_profile">The study profile: the current participant code and the operator\'s initials.</string>
+    <string name="privacy_stored_exports">Exported files, in Android/data/com.mindful.app/files/exports. They stay there until you copy and delete them, or uninstall the app.</string>
+    <string name="privacy_leaves_title">What leaves this phone</string>
+    <string name="privacy_leaves">Only the cloud upload, if it is set up. When the app is built with google-services.json from your Firebase project, every saved recording is uploaded to the Cloud Firestore of that project, tagged with its participant code (never a name). Without it, nothing leaves the phone except files you copy yourself.</string>
+    <string name="privacy_ble_title">Bluetooth</string>
+    <string name="privacy_ble">The link to the AIMH board (protocol v1) is not encrypted. It carries raw ECG and GSR without names or codes.</string>
+    <string name="privacy_delete_title">Delete saved recordings</string>
+    <string name="privacy_delete_text">Deletes every saved recording and its analysis from the app. Exported files and the study profile are kept. This cannot be undone.</string>
+    <string name="privacy_delete_button">Delete all saved recordings</string>
+    <string name="privacy_delete_open">A recording is in progress; it is not deleted. Stop it first.</string>
+    <string name="privacy_delete_confirm_title">Delete all saved recordings?</string>
+    <string name="privacy_delete_confirm_text">Every saved recording (%1$d) and its analysis will be permanently deleted from this phone. Export anything you need first.</string>
+    <string name="privacy_delete_confirm_button">Delete permanently</string>
+    <string name="help_title">Help</string>
+    <string name="help_connect_title">1. Connect</string>
+    <string name="help_connect">Profile, Connected device (or the gear on Dashboard) opens Device Connection. Choose the AIMH device (Bluetooth) or the simulator, tap Scan, then Connect, then Start ECG + GSR. Live shows the raw ECG trace and the GSR reading.</string>
+    <string name="help_record_title">2. Record a session</string>
+    <string name="help_record">Set the participant code in Study profile. On Device Connection tap Start recording, then mark each phase as it starts (Baseline, Stress task with the task name, Recovery, End). Tap Stop recording at the end. The recording keeps running with the screen off.</string>
+    <string name="help_export_title">3. Export</string>
+    <string name="help_export">Each saved recording has Export: it writes a checked file with a .sha256 checksum to the exports folder. Copy both files to the laptop and ingest them with tools/ingest_session.py.</string>
+    <string name="help_estimate_title">4. What the stress estimate means</string>
+    <string name="help_estimate">A research model on this phone scores each 60 s of clean ECG, every 30 s. The score is how much that minute resembles the stress-task condition of the public dataset the model was trained on. It is not validated on this board or on anyone recorded with it, it is not a measurement of how stressed someone feels, and it is not a diagnosis. No estimate is made for the internal test signal, and simulator estimates are marked as not a person.</string>
+    <string name="help_safety_title">5. Safety</string>
+    <string name="help_safety">Do not put electrodes on a person until the electrical safety review is signed and the study is approved. Never connect the board to two power sources. Do not record anyone with an implanted electronic device.</string>
+    <string name="help_readme">The operator guide (README.md in the app project) has the full procedure.</string>
+    <string name="recording_publishing">Saving %1$s: export, CSV files and cloud upload…</string>
+    <string name="recording_csv_saved">CSV saved on this phone: %1$d ECG rows and %2$d GSR rows in %3$s</string>
+    <string name="recording_csv_failed">CSV files could not be written (%1$s). The recording and its export are saved.</string>
+    <string name="recording_upload">Upload to cloud</string>
+    <string name="cloud_not_configured">Cloud upload is not set up: this app was built without google-services.json (see docs/FIREBASE_SETUP.md).</string>
+    <string name="cloud_uploaded">Uploaded to Firebase: %1$d documents confirmed.</string>
+    <string name="cloud_queued">Queued for Firebase: %1$d documents are kept on the phone and upload when it is online.</string>
+    <string name="cloud_failed">Not uploaded: %1$s Tap Upload to cloud under the recording to try again.</string>
+</resources>

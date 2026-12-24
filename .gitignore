@@ -1,0 +1,34 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+captures/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# Firebase project file: each user adds their own
+google-services.json
+
+# Firmware builds
+firmware/**/build/
+*.elf
+*.map
+
+# Recordings and exports: never commit body-signal data
+*.aimh-ecg.json
+rec-*_ecg.csv
+rec-*_gsr.csv
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
